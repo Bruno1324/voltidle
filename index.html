@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltIdle — Launcher Multi-Contas Leve &amp; 100% Privado para Jogos Idle</title>
+  <meta name="description" content="Rode múltiplas contas de Poke Sigma, Milky Way Idle, IdleMMO e outros jogos Idle com metade da RAM, 0% de GPU no Modo Eco e 100% de privacidade local por apenas R$ 5." />
+  <link rel="icon" href="assets/logo.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="VoltIdle Logo" class="brand-logo" />
+        <span class="brand-wordmark"><span class="brand-volt">VOLT</span><span class="brand-idle">IDLE</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#seguranca">Segurança &amp; Privacidade</a>
+        <a href="#beneficios">Recursos</a>
+        <a href="#comparativo">Comparativo</a>
+        <a href="#preco">R$ 5 / 30 Dias</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#preco" class="btn" id="navDownloadBtn">⬇ Baixar Teste Grátis</a>
+        <a href="#preco" class="btn btn-primary">⚡ Assinar Pro • R$ 5</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker-pill">🛡️ 100% Local &amp; Privado • Zero Coleta de Dados das Suas Contas</div>
+        <h1 class="hero-title">
+          Múltiplas contas farmando.<br />
+          <span class="text-gradient">Metade da RAM. 0% de GPU.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Chega de derreter seu PC com dezenas de abas e perder logins toda vez que fecha a guia anônima. O <strong>VoltIdle</strong> isola suas contas com segurança criptografada no Windows, pausa a placa de vídeo em segundo plano e mantém seu farm conectado 24h.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#preco" class="btn btn-primary btn-lg" id="heroDownloadBtn">⬇ Baixar VoltIdle para Windows</a>
+          <a href="#preco" class="btn btn-lg">💎 Conhecer Plano Pro (R$ 5 / 30 dias)</a>
+        </div>
+
+        <div class="hero-trust-row">
+          <span>🔒 Nenhum dado sai do seu PC</span>
+          <span>⚖️ Sem bots, macros ou automação de cliques</span>
+          <span>☕ Menos de R$ 0,17 por dia</span>
+        </div>
+      </div>
+
+      <!-- SIMULADOR INTERATIVO DO LAUNCHER NA PRÁTICA -->
+      <div class="mockup-shell">
+        <div class="mockup-topbar">
+          <div class="mockup-brand">
+            <img src="assets/logo.png" alt="VoltIdle" />
+            <span>VOLT<span style="color:#38bdf8;">IDLE</span></span>
+            <span style="font-size:10px; color:#34d399; background:rgba(16,185,129,0.16); padding:2px 6px; border-radius:99px;">⚡ Pro Ativo</span>
+          </div>
+          <div class="mockup-metrics">
+            <span>RAM: <strong style="color:#60a5fa;" id="simRamTop">790 MB</strong></span>
+            <span>GPU: <strong style="color:#34d399;" id="simGpuTop">0%</strong></span>
+          </div>
+        </div>
+
+        <div class="mockup-controls-bar">
+          <span style="font-size:11px; color:var(--text-muted); font-weight:700;">CLIQUE PARA COMPARAR:</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="sim-btn active eco-mode" data-sim="eco">🌱 VoltIdle Eco (0% GPU)</button>
+            <button class="sim-btn" data-sim="normal">⚡ VoltIdle 1x2 (30 FPS)</button>
+            <button class="sim-btn browser-mode" data-sim="browser">🔥 Navegador Comum</button>
+          </div>
+        </div>
+
+        <div class="mockup-body">
+          <div class="mockup-slots">
+            <div class="mockup-slot">
+              <div class="slot-head">
+                <span>🔵 Conta Principal</span>
+                <span class="slot-status eco" id="simSlot1Badge">🌱 Eco Ativo</span>
+              </div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:10px;" id="simSlot1Desc">
+                GPU pausada • WebSocket conectado • Auto-Farm rodando liso em 2º plano.
+              </div>
+              <div style="font-size:11px; color:#34d399; font-weight:700; margin-top:12px;" id="simSlot1Lock">
+                🔒 SSID Criptografado no Windows
+              </div>
+            </div>
+
+            <div class="mockup-slot">
+              <div class="slot-head">
+                <span>🟢 Conta Secundária</span>
+                <span class="slot-status eco" id="simSlot2Badge">🌱 Eco Ativo</span>
+              </div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:10px;" id="simSlot2Desc">
+                0% de placa de vídeo • Pronta para ir pro 2º Monitor ou Mini-PiP com 1 clique.
+              </div>
+              <div style="font-size:11px; color:#38bdf8; font-weight:700; margin-top:12px;" id="simSlot2Extra">
+                🔌 Auto-Reconnect 10 min ativo
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:10.5px; color:#64748b; text-align:right; margin-bottom:-6px;">Valores ilustrativos — variam conforme PC e jogo.</div>
+          <div class="gauges-box">
+            <div class="gauge-row">
+              <div class="gauge-label">
+                <span>Uso de Memória RAM (2 Contas Abertas)</span>
+                <span id="simRamText" style="color:#34d399;">790 MB (-70% de economia)</span>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill" id="simRamBar" style="width: 28%; background: linear-gradient(90deg, #3b82f6, #10b981);"></div>
+              </div>
+            </div>
+
+            <div class="gauge-row">
+              <div class="gauge-label">
+                <span>Uso de Placa de Vídeo (GPU) &amp; Energia</span>
+                <span id="simGpuText" style="color:#34d399;">0% GPU (Renderização Suspensa)</span>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-fill" id="simGpuBar" style="width: 2%; background: #10b981;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE SEGURANÇA E PRIVACIDADE (DESTAQUE MÁXIMO) -->
+  <section class="section" id="seguranca">
+    <div class="container">
+      <div class="security-banner">
+        <div style="max-width: 760px;">
+          <div class="kicker-pill">🛡️ Compromisso Inegociável de Privacidade</div>
+          <h2 class="section-title" style="text-align:left; margin-top:14px;">
+            Segurança em 1º Lugar: Nós NÃO coletamos dados das suas contas. De maneira nenhuma.
+          </h2>
+          <p style="font-size:15.5px; color:#b4c5e4;">
+            Sabemos quanto tempo e dedicação valem suas contas, itens raros e progressão. Por isso o <strong>VoltIdle</strong> foi arquitetado para funcionar <strong>100% localmente dentro do seu computador</strong>, sem servidores intermediários e sem qualquer acesso às suas credenciais.
+          </p>
+        </div>
+
+        <div class="security-grid">
+          <div class="sec-card">
+            <div class="sec-icon">🚫</div>
+            <div>
+              <h3>Zero Coleta de Senhas, Cookies ou Tokens</h3>
+              <p>O VoltIdle não possui banco de dados de contas na nuvem nem telemetria espiã. Seu e-mail, senha, SSID, inventário ou chat jamais passam por nós — absolutamente nada é enviado para fora do seu PC.</p>
+            </div>
+          </div>
+
+          <div class="sec-card">
+            <div class="sec-icon">🔐</div>
+            <div>
+              <h3>Criptografia Nativa do Windows (DPAPI)</h3>
+              <p>Seus cookies de sessão salvos para não deslogar ficam trancados no seu próprio disco usando a chave criptográfica do seu usuário do Windows (<code>safeStorage</code>). Nem copiando os arquivos para outro computador alguém consegue abrir.</p>
+            </div>
+          </div>
+
+          <div class="sec-card">
+            <div class="sec-icon">🌐</div>
+            <div>
+              <h3>Conexão Direta com o Servidor Oficial do Jogo</h3>
+              <p>Você faz login diretamente na URL oficial do jogo via HTTPS/WSS, exatamente como faria no Google Chrome ou Edge, porém dentro de partições leves e isoladas sem extensões pesadas.</p>
+            </div>
+          </div>
+
+          <div class="sec-card">
+            <div class="sec-icon">⚖️</div>
+            <div>
+              <h3>Sem Bots ou Macros</h3>
+              <p>O VoltIdle <strong>não clica sozinho</strong>, não altera pacotes e não burla regras dos servidores. Ele atua apenas gerenciando memória RAM, taxa de quadros (FPS) e suspensão visual da GPU. Sempre respeite as regras de cada jogo (ex.: limite de contas por IP).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS & BENEFÍCIOS -->
+  <section class="section section-alt" id="beneficios">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker-pill blue">⚡ Engenharia Feita para Jogos Idle</div>
+        <h2 class="section-title">Tudo o que o seu navegador nunca foi capaz de fazer pelo seu farm</h2>
+        <p class="section-desc">
+          Navegadores comuns foram feitos para abrir sites estáticos — não para manter múltiplas engines HTML5/WebGL rodando 16 horas por dia.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">🌱</div>
+          <h3>Modo Eco 0% GPU + Bandeja</h3>
+          <p>Congele a pintura gráfica da placa de vídeo mantendo os WebSockets e o loop do jogo vivos com Anti-Hibernação. Esconda perto do relógio e abra jogos pesados (CS, WoW, Valorant) sem perder 1 FPS.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon">🔒</div>
+          <h3>Adeus Guia Anônima (SSID Salvo)</h3>
+          <p>Cada conta vive em uma partição isolada permanente. O VoltIdle blinda até cookies temporários de sessão para você fechar o PC e voltar no dia seguinte já logado e pronto.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon">📌</div>
+          <h3>Multi-Monitor &amp; Mini-Janela PiP</h3>
+          <p>Veja lado a lado (<code>1x2</code> / <code>2x2</code>), destaque para o <strong>2º Monitor</strong> sem recarregar a página, ou ative a <strong>Mini-Janela PiP transparente</strong> sempre no topo para vigiar drops.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon">🔌</div>
+          <h3>Auto-Reconnect Inteligente (10 min)</h3>
+          <p>A internet piscou de madrugada ou o site entrou em manutenção? O VoltIdle testa silenciosamente a rede a cada 10 minutos e reconecta a página assim que o servidor voltar ao ar.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon">🧹</div>
+          <h3>Auto-Limpeza de RAM &amp; FPS</h3>
+          <p>Limite cada conta individualmente para <code>30</code>, <code>15</code> ou <code>5 FPS</code> e deixe o limpador automático purgar vazamentos de memória de sprites a cada 20 minutos sem travar o jogo.</p>
+        </div>
+
+        <div class="feat-card">
+          <div class="feat-icon">⏱️</div>
+          <h3>Timers de Voto, Perfis &amp; Prints</h3>
+          <p>Alarmes sonoros de 1 clique para Voto (12h/24h) e Bosses, bloco de notas por conta, perfis salvos de workspace e atalhos globais (<code>Alt+Shift+E</code> p/ Eco e <code>Alt+Shift+S</code> p/ Print).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOGOS COMPATÍVEIS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:32px;">
+        <h2 class="section-title" style="font-size:28px;">Compatível com seus Jogos Idle Web favoritos</h2>
+        <p class="section-desc">Já vem pré-configurado com os principais títulos e aceita a URL de qualquer jogo Idle de navegador.</p>
+      </div>
+
+      <div class="games-strip">
+        <div class="game-pill-card">
+          <span class="game-tag" style="color:#f59e0b; border:1px solid #f59e0b55;">PKM</span>
+          <div>
+            <strong style="font-size:14.5px;">Poke Sigma Project</strong>
+            <div style="font-size:12px; color:var(--text-muted);">MMORPG 2D • Auto-Hunt</div>
+          </div>
+        </div>
+        <div class="game-pill-card">
+          <span class="game-tag" style="color:#a78bfa; border:1px solid #8b5cf655;">MWI</span>
+          <div>
+            <strong style="font-size:14.5px;">Milky Way Idle</strong>
+            <div style="font-size:12px; color:var(--text-muted);">Sci-Fi • Crafting &amp; Combat</div>
+          </div>
+        </div>
+        <div class="game-pill-card">
+          <span class="game-tag" style="color:#34d399; border:1px solid #10b98155;">MMO</span>
+          <div>
+            <strong style="font-size:14.5px;">IdleMMO</strong>
+            <div style="font-size:12px; color:var(--text-muted);">Dungeons &amp; Market AFK</div>
+          </div>
+        </div>
+        <div class="game-pill-card">
+          <span class="game-tag" style="color:#38bdf8; border:1px solid #38bdf855;">+URL</span>
+          <div>
+            <strong style="font-size:14.5px;">PokéRogue &amp; Outros</strong>
+            <div style="font-size:12px; color:var(--text-muted);">Cadastre qualquer jogo web</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABELA COMPARATIVA -->
+  <section class="section section-alt" id="comparativo">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Compare e veja a diferença</h2>
+        <p class="section-desc">Por que pagar caro em mensalidades altas ou sofrer improvisando com guia anônima?</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Recurso</th>
+              <th>Chrome / Opera GX + Anônima</th>
+              <th>Outros Launchers Pagos</th>
+              <th class="highlight-col" style="color:#38bdf8;">⚡ VoltIdle Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Privacidade das Contas</strong></td>
+              <td>Extensões têm acesso às abas</td>
+              <td>Exigem cadastro / login na nuvem</td>
+              <td class="highlight-col"><strong style="color:#34d399;">100% Local (Zero coleta de dados)</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Manter Login Salvo em Multi-Contas</strong></td>
+              <td>❌ Guia anônima desloga ao fechar</td>
+              <td>✅ Sim</td>
+              <td class="highlight-col">✅ <strong>SSID Blindado com DPAPI</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Pausar GPU (0%) sem parar o Farm</strong></td>
+              <td>❌ Aba oculta trava o jogo ou gasta GPU</td>
+              <td>⚠️ Limitado</td>
+              <td class="highlight-col">✅ <strong>Modo Eco Real + Bandeja 0% GPU</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Mini-Janela PiP Transparente + 2º Monitor</strong></td>
+              <td>❌ Sem transparência / recarrega</td>
+              <td>❌ Raro</td>
+              <td class="highlight-col">✅ <strong>Troca de tela sem recarregar</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Auto-Limpeza de RAM &amp; Auto-Reconnect</strong></td>
+              <td>❌ Memória estoura após horas</td>
+              <td>⚠️ Básico</td>
+              <td class="highlight-col">✅ <strong>Automático a cada 10 / 20 min</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Investimento por 30 dias</strong></td>
+              <td>Grátis (custa desempenho e energia)</td>
+              <td>Mensalidades mais caras</td>
+              <td class="highlight-col"><strong style="color:#34d399; font-size:16px;">Apenas R$ 5,00 / 30 dias</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO R$ 5 EM 30 DIAS + CALCULADORA -->
+  <section class="section" id="preco">
+    <div class="container">
+      <div class="section-header">
+        <div class="kicker-pill">💎 Preço Justo e Acessível para Todo Jogador</div>
+        <h2 class="section-title">O que apenas R$ 5 proporcionam para você em 30 dias?</h2>
+        <p class="section-desc">
+          Menos que uma coxinha ou um café expresso para ter <strong>30 dias inteiros</strong> de PC leve, contas organizadas e zero dor de cabeça.
+        </p>
+      </div>
+
+      <div class="value-layout">
+        <!-- CALCULADORA DE IMPACTO EM 30 DIAS -->
+        <div class="calc-card">
+          <div>
+            <h3 style="font-size:20px; font-weight:800; margin-bottom:6px;">📊 Simule seu ganho em 30 dias</h3>
+            <p style="font-size:13.5px; color:var(--text-muted);">
+              Ajuste quantas horas por dia você costuma deixar suas contas farmando no PC:
+            </p>
+
+            <div style="margin-top:20px; background:var(--bg-root); padding:16px; border-radius:12px; border:1px solid var(--border);">
+              <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14.5px;">
+                <span>Tempo médio de farm diário:</span>
+                <span style="color:#38bdf8;" id="calcHoursLabel">10 horas / dia</span>
+              </div>
+              <input type="range" min="2" max="24" value="10" class="range-slider" id="calcHoursRange" />
+            </div>
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-stat">
+              <div class="calc-stat-val">R$ 0,16</div>
+              <div class="calc-stat-lbl">Custo fixo por dia (R$ 5 divididos por 30 dias)</div>
+            </div>
+            <div class="calc-stat">
+              <div class="calc-stat-val" id="calcCostPerHour">R$ 0,016</div>
+              <div class="calc-stat-lbl">Custo por hora de farm protegido (<span id="calcTotalMonthHours">300h</span>/mês)</div>
+            </div>
+            <div class="calc-stat">
+              <div class="calc-stat-val" id="calcPowerSaved">~R$ 6 a R$ 11</div>
+              <div class="calc-stat-lbl">Economia estimada na conta de luz poupando GPU em Modo Eco*</div>
+            </div>
+            <div class="calc-stat">
+              <div class="calc-stat-val" id="calcTimeSaved">+5 horas</div>
+              <div class="calc-stat-lbl">Poupadas no mês sem relogar guia anônima e arrumar janelas</div>
+            </div>
+          </div>
+
+          <p style="font-size:11.5px; color:#64748b;">
+            *Estimativa considerando redução média de 35W–55W de carga contínua de GPU/CPU ao suspender a renderização 2D/WebGL em background. Na prática, <strong>o VoltIdle se paga sozinho na energia do seu PC!</strong>
+          </p>
+        </div>
+
+        <!-- CARD DE PREÇO OFICIAL -->
+        <div class="pricing-card">
+          <div class="price-tag-badge">MELHOR CUSTO-BENEFÍCIO</div>
+          <div>
+            <div style="font-size:13px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:0.7px;">
+              Licença VoltIdle Pro • 30 Dias
+            </div>
+            <div style="margin: 12px 0 8px;" class="price-big">
+              R$ 5,00 <span>/ 30 dias</span>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-muted);">
+              Sem renovação automática surpresa no cartão. Você baixa grátis, testa com 1 conta no seu PC e só ativa por R$ 5 no Pix quando quiser liberar tudo!
+            </p>
+          </div>
+
+          <ul class="check-list">
+            <li><strong>Multi-Contas Simultâneas Ilimitadas</strong> (1x2, 2x2 e 2º Monitor)</li>
+            <li><strong>Modo Mini-PiP Flutuante</strong> com transparência sobre qualquer jogo</li>
+            <li><strong>Modo Eco 0% GPU</strong> + Ocultar na Bandeja do Relógio</li>
+            <li><strong>SSID &amp; Sessões Blindadas Localmente</strong> (Zero coleta de dados)</li>
+            <li><strong>Auto-Reconnect (10 min)</strong> + Auto-Limpeza de RAM (20 min)</li>
+            <li><strong>Central de Timers de Voto/Boss</strong>, Perfis e Atalhos Globais</li>
+          </ul>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <a href="#" class="btn btn-primary btn-lg" id="buyProBtn" style="width:100%;">
+              ⚡ Quero Ativar por R$ 5,00 (Pix Imediato)
+            </a>
+            <a href="#" class="btn btn-lg" id="downloadFreeBtn" style="width:100%;">
+              ⬇ Baixar Instalador Windows (Testar Grátis 1 Conta)
+            </a>
+            <div style="font-size:11.5px; color:#8b9dc0; text-align:center; line-height:1.4;">
+              ℹ️ Na 1ª instalação, se o Windows exibir <em>"O Windows protegeu o computador"</em>, clique em <strong>Mais informações → Executar assim mesmo</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Perguntas Frequentes</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>O VoltIdle tem acesso ao login, senha ou itens da minha conta? <span>▾</span></summary>
+          <p><strong>De forma alguma.</strong> O VoltIdle não possui servidores que recebem dados de login. Tudo o que você digita acontece diretamente entre o seu computador e o site oficial do jogo, e os cookies salvos ficam criptografados localmente com a chave do seu próprio Windows (Microsoft DPAPI).</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>O VoltIdle é um bot? Posso ser punido no jogo? <span>▾</span></summary>
+          <p><strong>O VoltIdle não é bot:</strong> não faz macro de cliques, não automatiza ações e não burla limites de IP ou regras dos servidores. Para o servidor, você está usando um navegador Chromium comum — o VoltIdle só gerencia RAM, FPS e a renderização da GPU localmente. Ainda assim, cada jogo tem suas próprias regras (ex.: quantidade de contas permitidas), então respeite sempre os termos do jogo que você joga.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Como funciona a ativação de R$ 5 por 30 dias? <span>▾</span></summary>
+          <p>É super simples: 1) Você baixa e instala o VoltIdle gratuitamente; 2) Dentro do programa, clica em <strong>Ativar Pro</strong> e copia o <strong>ID do seu PC</strong> (ex: <code>VID-A1B2-C3D4</code>); 3) Envia o ID junto com o Pix de R$ 5 e recebe sua chave criptográfica exclusiva na hora para colar e desbloquear por 30 dias.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Posso testar antes de pagar os R$ 5? <span>▾</span></summary>
+          <p><strong>Sim!</strong> O download é gratuito e já vem com o Modo Demonstração liberado para 1 conta ativa, para você comprovar a leveza, o Modo Eco e a interface no seu computador antes de investir os R$ 5.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo.png" alt="VoltIdle" style="width:28px; height:28px; border-radius:6px;" />
+        <strong>VoltIdle Launcher</strong>
+        <span>• Performance Leve &amp; Privacidade Local</span>
+      </div>
+      <div>
+        © 2026 VoltIdle. Nenhuma conta ou dado pessoal é coletado. Todas as marcas de jogos citadas pertencem aos seus respectivos criadores.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
