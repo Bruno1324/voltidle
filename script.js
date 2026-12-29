@@ -5,7 +5,7 @@
  */
 const SITE_CONFIG = {
   downloadInstallerUrl: 'https://github.com/Bruno1324/voltidle/releases/latest/download/VoltIdle-Setup-1.3.0.exe',
-  buyLicenseUrl: 'https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20ativar%2030%20dias%20do%20VoltIdle%20Pro%20por%20R%24%205%2C00!'
+  buyLicenseUrl: 'https://discord.gg/hQgp8JrQTw'
 };
 
 // Conecta os botões de download e compra
