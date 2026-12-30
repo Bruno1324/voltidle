@@ -154,3 +154,40 @@ if (rangeEl) {
   rangeEl.addEventListener('input', updateValueCalculator);
   updateValueCalculator();
 }
+
+// 3. ALTERNADOR DE PRINTS REAIS (MODO ECO 1.9% CPU vs ARENA 1x2)
+const REAL_SHOTS = {
+  eco: {
+    src: 'assets/real-eco.jpg',
+    alt: 'Print real do VoltIdle v1.3.5 rodando 2 contas em Modo Eco a 1,9% de CPU',
+    caption:
+      '<span>🌱 <strong>CPU Total:</strong> <strong style="color:#34d399;">1,9%</strong> (0,3% + 0,7% por conta!)</span>' +
+      '<span>❄️ <strong>GPU:</strong> <strong style="color:#34d399;">0% (Renderização Pausada)</strong></span>' +
+      '<span>⚡ <strong>WebSockets e Farm:</strong> 100% ativos em segundo plano</span>'
+  },
+  arena: {
+    src: 'assets/real-arena.jpg',
+    alt: 'Print real do VoltIdle v1.3.5 rodando 2 contas lado a lado a 30 FPS',
+    caption:
+      '<span>⚡ <strong>Modo Arena 1x2:</strong> 2 contas visíveis simultaneamente a 30 FPS</span>' +
+      '<span>📊 <strong>Consumo real:</strong> 4% e 3,7% de CPU por conta (18,6% total)</span>' +
+      '<span>📌 <strong>Pronto para 2º Monitor ou Mini-PiP</strong> com 1 clique</span>'
+  }
+};
+
+document.querySelectorAll('.showcase-tab[data-shot]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const key = btn.getAttribute('data-shot');
+    const item = REAL_SHOTS[key];
+    if (!item) return;
+    document.querySelectorAll('.showcase-tab[data-shot]').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    const img = document.getElementById('realShowcaseImg');
+    const cap = document.getElementById('realShowcaseCaption');
+    if (img) {
+      img.src = item.src;
+      img.alt = item.alt;
+    }
+    if (cap) cap.innerHTML = item.caption;
+  });
+});
