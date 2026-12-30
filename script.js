@@ -4,7 +4,7 @@
  * e o link do seu WhatsApp / Discord / Kiwify para o Pix de R$ 5,00!
  */
 const SITE_CONFIG = {
-  downloadInstallerUrl: 'https://github.com/Bruno1324/voltidle/releases/latest/download/VoltIdle-Setup-1.3.0.exe',
+  downloadInstallerUrl: 'https://github.com/Bruno1324/voltidle/releases/latest/download/VoltIdle-Setup.exe',
   buyLicenseUrl: 'https://discord.gg/hQgp8JrQTw'
 };
 
