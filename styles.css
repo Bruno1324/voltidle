@@ -420,6 +420,33 @@ a {
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
 }
 
+/* REAL SHOWCASE FRAME */
+.showcase-frame {
+  background: var(--bg-panel);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+}
+
+.showcase-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.showcase-caption {
+  padding: 14px 20px;
+  background: #0a101d;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  font-size: 13px;
+  color: #b4c5e4;
+}
+
 /* GENERIC SECTIONS */
 .section {
   padding: 78px 0;
