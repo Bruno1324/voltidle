@@ -1,9 +1,7 @@
 {
-    "updatedAt":  "2026-12-30T00:26:10Z",
-    "revokedKeyHashes":  [
-
-                         ],
-    "revokedMachineIds":  [
-
-                          ]
+  "updatedAt": "2026-12-30T00:37:24.660Z",
+  "revokedMachineIds": [
+    "VID-F317-02B6"
+  ],
+  "revokedKeyHashes": []
 }
