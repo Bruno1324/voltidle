@@ -1,7 +1,8 @@
 {
-  "updatedAt": "2026-12-30T00:37:24.660Z",
+  "updatedAt": "2026-12-30T00:37:41.737Z",
   "revokedMachineIds": [
-    "VID-F317-02B6"
+    "VID-F317-02B6",
+    "VID-432D-A8E1"
   ],
   "revokedKeyHashes": []
 }
