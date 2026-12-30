@@ -137,23 +137,28 @@
     </div>
   </section>
 
-  <!-- SEÇÃO PROVA REAL EM PRODUÇÃO -->
+  <!-- SEÇÃO PROVA REAL EM PRODUÇÃO (ANTES vs MODO ECO) -->
   <section class="section section-alt" id="prova-real">
     <div class="container">
-      <div class="section-header" style="margin-bottom:32px;">
-        <div class="kicker-pill blue">📸 Prova Real em Produção</div>
-        <h2 class="section-title">Veja rodando de verdade: 2 contas lado a lado a 3,5% e 4% de CPU</h2>
+      <div class="section-header" style="margin-bottom:28px;">
+        <div class="kicker-pill blue">📸 Prints Reais do VoltIdle v1.3.5 em Produção</div>
+        <h2 class="section-title">De 18,6% para apenas 1,9% de CPU com 1 clique no Modo Eco</h2>
         <p class="section-desc">
-          Captura real de duas contas simultâneas em modo <strong>Lado a Lado (1x2) a 30 FPS</strong> — sem travamentos, com sessões isoladas e consumo baixíssimo.
+          Veja capturas reais das mesmas 2 contas rodando no <strong>VoltIdle v1.3.5</strong>: alterne abaixo entre o modo <strong>Arena 1x2 Ativa</strong> e o <strong>Modo Eco 0% GPU</strong>.
         </p>
       </div>
 
+      <div class="showcase-tabs">
+        <button class="showcase-tab active" data-shot="eco">🌱 Modo Eco Ativo (CPU Total: 1,9% • 0% GPU)</button>
+        <button class="showcase-tab" data-shot="arena">⚡ Arena 1x2 Ativa a 30 FPS (4% e 3,7% por conta)</button>
+      </div>
+
       <div class="showcase-frame">
-        <img src="assets/real-showcase.jpg" alt="Print real do VoltIdle rodando 2 contas simultâneas com baixo consumo de CPU" loading="lazy" />
-        <div class="showcase-caption">
-          <span>✅ <strong>Conta 1:</strong> 3,5% CPU</span>
-          <span>✅ <strong>Conta 2:</strong> 4,0% CPU</span>
-          <span>🌱 <strong>Modo Eco disponível com 1 clique</strong> para cair para 0% GPU</span>
+        <img id="realShowcaseImg" src="assets/real-eco.jpg" alt="Print real do VoltIdle v1.3.5 rodando 2 contas em Modo Eco a 1,9% de CPU" />
+        <div class="showcase-caption" id="realShowcaseCaption">
+          <span>🌱 <strong>CPU Total:</strong> <strong style="color:#34d399;">1,9%</strong> (0,3% + 0,7% por conta!)</span>
+          <span>❄️ <strong>GPU:</strong> <strong style="color:#34d399;">0% (Renderização Pausada)</strong></span>
+          <span>⚡ <strong>WebSockets e Farm:</strong> 100% ativos em segundo plano</span>
         </div>
       </div>
     </div>
